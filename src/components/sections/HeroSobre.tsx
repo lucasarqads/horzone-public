@@ -173,17 +173,19 @@ export function HeroSobre() {
   return (
     // 100svh de palco + 15svh de folga (a sombra do Sobre não aparece antes de rolar) + 100svh de cobertura
     <div ref={outerRef} id="top" className="relative h-[215svh] bg-wall">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-svh overflow-hidden">
-        <video
-          src="/backgroundhzo.mp4"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          tabIndex={-1}
-          className="size-full object-cover"
-        />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
+        <div className="sticky top-0 h-svh overflow-hidden bg-[#003b75]">
+          <video
+            src="/backgroundhzo.mp4"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            tabIndex={-1}
+            className="size-full object-cover"
+          />
+        </div>
       </div>
 
       {/* palco transparente ACIMA do Sobre (z-20): a palavra nunca é coberta pela folha — desliza

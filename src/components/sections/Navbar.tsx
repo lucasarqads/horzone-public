@@ -52,7 +52,7 @@ export function Navbar() {
           <a
             href={linkWhatsapp()}
             {...(linkWhatsapp().startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}
-            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-ink px-5 font-mono text-[12px] tracking-[0.14em] text-paper uppercase transition-colors duration-300 hover:bg-brand"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-brand px-5 font-mono text-[12px] tracking-[0.14em] text-paper uppercase transition-colors duration-300 hover:bg-brand"
           >
             Contato <span aria-hidden>↗</span>
           </a>
@@ -66,10 +66,10 @@ export function Navbar() {
             className="relative grid size-11 place-items-center rounded-full sm:hidden"
           >
             <span
-              className={`absolute h-px w-5 bg-ink transition-transform duration-300 ${open ? 'rotate-45' : '-translate-y-1'}`}
+              className={`absolute h-px w-5 bg-slate-300 transition-transform duration-300 ${open ? 'rotate-45' : '-translate-y-1'}`}
             />
             <span
-              className={`absolute h-px w-5 bg-ink transition-transform duration-300 ${open ? '-rotate-45' : 'translate-y-1'}`}
+              className={`absolute h-px w-5 bg-slate-300 transition-transform duration-300 ${open ? '-rotate-45' : 'translate-y-1'}`}
             />
           </button>
         </div>
