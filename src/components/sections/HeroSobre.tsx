@@ -24,6 +24,11 @@ type Geo = {
   dx: number
   dy: number
   s: number
+  heroLeft: number
+  heroTop: number
+  heroW: number
+  heroH: number
+  copyGap: number
 }
 
 function computeGeo(vw: number, vh: number): Geo {
@@ -44,16 +49,31 @@ function computeGeo(vw: number, vh: number): Geo {
   const finalTop = frameTop + LOGO.y * k
   const finalW = LOGO.w * k
 
-  // onde a palavra se forma: centralizada, cabendo na largura e na altura livre abaixo do menu
+  // onde a palavra se forma, com espaço para o texto abaixo
   const topoLivre = vw >= 640 ? 96 : 80
   const baseLivre = vh < 720 ? 96 : 120
   const alturaLivre = Math.max(120, vh - topoLivre - baseLivre)
-  const heroW = Math.min(vw - 2 * pad, 1280, (alturaLivre * LOGO.w) / LOGO.h)
+  const copyGap = vw >= 640 ? 20 : 16
+  const copyHeight = vw >= 1024 ? 56 : vw >= 640 ? 84 : 104
+  const alturaLogo = Math.max(100, alturaLivre - copyGap - copyHeight)
+  const heroW = Math.min((vw - 2 * pad) * 0.88, 960, (alturaLogo * LOGO.w) / LOGO.h)
   const heroH = (heroW * LOGO.h) / LOGO.w
   const heroLeft = (vw - heroW) / 2
-  const heroTop = topoLivre + (alturaLivre - heroH) / 2
+  const heroTop = topoLivre + (alturaLivre - heroH - copyGap - copyHeight) / 2
 
-  return { k, frameLeft, frameTop, dx: heroLeft - finalLeft, dy: heroTop - finalTop, s: heroW / finalW }
+  return {
+    k,
+    frameLeft,
+    frameTop,
+    dx: heroLeft - finalLeft,
+    dy: heroTop - finalTop,
+    s: heroW / finalW,
+    heroLeft,
+    heroTop,
+    heroW,
+    heroH,
+    copyGap,
+  }
 }
 
 // linha do tempo (segundos)
@@ -114,6 +134,7 @@ export function HeroSobre() {
   const persScale = useMotionValue(1)
   const personaOpacity = useTransform(montagem, [0.3, 0.7], reduce ? [1, 1] : [0, 1])
   const personaY = useTransform(montagem, [0.3, 0.9], reduce ? ['0%', '0%'] : ['14%', '0%'])
+  const descricaoOpacity = useTransform(montagem, [0, 0.18], [1, 0])
   const encaixar = useCallback(() => {
     const janela = document.getElementById('sobre-janela')
     const palco = stageRef.current
@@ -151,6 +172,19 @@ export function HeroSobre() {
   return (
     // 100svh de palco + 15svh de folga (a sombra do Sobre não aparece antes de rolar) + 100svh de cobertura
     <div ref={outerRef} id="top" className="relative h-[215svh] bg-wall">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-svh overflow-hidden">
+        <video
+          src="/backgroundhzo.mp4"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          tabIndex={-1}
+          className="size-full object-cover"
+        />
+      </div>
+
       {/* palco transparente ACIMA do Sobre (z-20): a palavra nunca é coberta pela folha — desliza
           da Hero até o lugar dela no Sobre. Cliques passam para o que está embaixo. */}
       <div ref={stageRef} className="pointer-events-none sticky top-0 z-20 h-svh">
@@ -206,6 +240,18 @@ export function HeroSobre() {
         </motion.div>
 
         </motion.div>
+
+        <motion.p
+          className="absolute max-w-[760px] text-left text-base font-semibold leading-snug text-slate-300 sm:text-lg lg:text-xl"
+          style={{
+            left: geo.heroLeft,
+            top: geo.heroTop + geo.heroH + geo.copyGap,
+            width: Math.min(geo.heroW, 760),
+            opacity: descricaoOpacity,
+          }}
+        >
+          Criação e gestão de ecossistemas digitais para empresas e prestadores de serviços. Sites, Gerenciadores e estruturas de Marketing.
+        </motion.p>
 
         {/* Persona — mesmo quadro, por cima da palavra; presa à janela do Sobre, só aparece nessa seção */}
         <motion.div

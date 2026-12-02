@@ -40,9 +40,9 @@ export function Navbar() {
               <li key={l.href}>
                 <a
                   href={l.href}
-                  className="group relative inline-flex min-h-11 items-center font-mono text-[12px] tracking-[0.14em] uppercase"
+                  className="group relative inline-flex min-h-11 items-center font-mono text-[12px] tracking-[0.14em] text-paper uppercase"
                 >
-                  <span className="text-muted">[</span>&nbsp;{l.label}&nbsp;<span className="text-muted">]</span>
+                  <span className="text-paper/70">[</span>&nbsp;{l.label}&nbsp;<span className="text-paper/70">]</span>
                   <span className="absolute bottom-2 left-0 h-px w-full origin-left scale-x-0 bg-brand transition-transform duration-500 ease-out-soft group-hover:scale-x-100" />
                 </a>
               </li>
@@ -90,10 +90,10 @@ export function Navbar() {
                 <a
                   href={l.href}
                   onClick={() => setOpen(false)}
-                  className="group flex min-h-12 items-center justify-end gap-3 font-mono text-[13px] tracking-[0.14em] uppercase"
+                  className="group flex min-h-12 items-center justify-end gap-3 font-mono text-[13px] tracking-[0.14em] text-paper uppercase"
                 >
                   {l.label}
-                  <span aria-hidden className="text-muted transition-transform duration-300 group-hover:translate-x-1">
+                  <span aria-hidden className="text-paper/70 transition-transform duration-300 group-hover:translate-x-1">
                     →
                   </span>
                 </a>
