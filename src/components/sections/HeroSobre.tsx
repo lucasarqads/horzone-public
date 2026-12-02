@@ -80,6 +80,7 @@ function computeGeo(vw: number, vh: number): Geo {
 const QUEDA_INICIO = 0.25
 const QUEDA_PASSO = 0.13
 const COBRE_INICIO = 15 / 115 // o Sobre só entra na tela após 15svh de rolagem
+const ENTRADA_EASE = [0.2, 0.7, 0.2, 1] as const
 
 export function HeroSobre() {
   const reduce = useReducedMotion()
@@ -241,17 +242,24 @@ export function HeroSobre() {
 
         </motion.div>
 
-        <motion.p
-          className="absolute max-w-[760px] text-left text-base font-semibold leading-snug text-slate-300 sm:text-lg lg:text-xl"
+        <motion.div
+          initial={{ opacity: 0, y: -12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, ease: ENTRADA_EASE, delay: 1.6 }}
+          className="absolute"
           style={{
             left: geo.heroLeft,
             top: geo.heroTop + geo.heroH + geo.copyGap,
             width: Math.min(geo.heroW, 760),
-            opacity: descricaoOpacity,
           }}
         >
-          Criação e gestão de ecossistemas digitais para empresas e prestadores de serviços. Sites, Gerenciadores e estruturas de Marketing.
-        </motion.p>
+          <motion.p
+            className="max-w-[760px] text-left text-base font-semibold leading-snug text-slate-300 sm:text-lg lg:text-xl"
+            style={{ opacity: descricaoOpacity }}
+          >
+            Criação e gestão de ecossistemas digitais para empresas e prestadores de serviços. Sites, Gerenciadores e estruturas de Marketing.
+          </motion.p>
+        </motion.div>
 
         {/* Persona — mesmo quadro, por cima da palavra; presa à janela do Sobre, só aparece nessa seção */}
         <motion.div
