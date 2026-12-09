@@ -5,8 +5,8 @@ import { Reveal } from '../ui/Reveal'
 import cubo from '../../assets/cubo-passo.webp'
 
 /**
- * Plano — antes de Adicionais. Fundo azul-marinho com brilho e UM card (o "Ecossistema Horzone" da
- * referência): selo "Recomendado", lista de benefícios com check e a área de valores + chamada.
+ * Plano — antes de Adicionais. Um card (o "Ecossistema Horzone" da referência):
+ * selo "Recomendado", lista de benefícios com check e a área de valores + chamada.
  */
 export function Plano() {
   const reduce = useReducedMotion()
@@ -25,14 +25,8 @@ export function Plano() {
     <section
       id="plano"
       aria-labelledby="plano-titulo"
-      className="relative overflow-hidden bg-[#050816] px-6 py-24 text-[#f3f0ea] sm:px-8 sm:py-32 lg:px-12 baixa:py-9"
+      className="relative overflow-hidden px-6 py-24 text-ink sm:px-8 sm:py-32 lg:px-12 baixa:py-9"
     >
-      {/* brilhos do fundo */}
-      <div aria-hidden className="pointer-events-none absolute inset-0">
-        <span className="absolute top-1/2 left-1/2 size-[640px] -translate-x-1/2 -translate-y-1/3 rounded-full bg-[#3b3df2]/25 blur-[140px]" />
-        <span className="absolute -bottom-40 -left-40 size-[420px] rounded-full bg-[#0450e6]/20 blur-[120px]" />
-      </div>
-
       {/* celular/tablet: coluna centralizada · desktop: título à esquerda, card à direita */}
       <div className="relative mx-auto flex max-w-[1280px] flex-col items-center lg:grid lg:grid-cols-[1fr_minmax(0,560px)] lg:items-stretch lg:gap-16 xl:gap-24">
         <Reveal className="flex flex-col items-center text-center lg:items-start lg:text-left">
@@ -45,7 +39,7 @@ export function Plano() {
           >
             Crie sua estrutura digital com a Horzone<span className="text-[#a9a4ff]">.</span>
           </h2>
-          <p className="mt-5 baixa:mt-3 max-w-[52ch] text-[16px] leading-relaxed text-white/70 baixa:text-[15px]">
+          <p className="mt-5 baixa:mt-3 max-w-[52ch] text-[16px] leading-relaxed text-ink/70 baixa:text-[15px]">
             Veja o que muda no dia a dia de quem tem um ecossistema digital com a Horzone.
           </p>
 
@@ -54,7 +48,7 @@ export function Plano() {
             {PLANO.passos.map((p, i) => (
               <li
                 key={p.titulo}
-                className="flex items-start gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-4 sm:p-5 baixa:p-3"
+                className="flex items-start gap-4 rounded-2xl border border-[#6f6cf5]/60 bg-gradient-to-br from-[#2a2c7a] via-[#22256a] to-[#1a1d55] p-4 sm:p-5 baixa:p-3"
               >
                 {/* lugar do cubo (o espaço fica reservado nos 3 cards) */}
                 <span aria-hidden className="relative z-10 size-11 shrink-0">

@@ -173,21 +173,6 @@ export function HeroSobre() {
   return (
     // 100svh de palco + 15svh de folga (a sombra do Sobre não aparece antes de rolar) + 100svh de cobertura
     <div ref={outerRef} id="top" className="relative h-[215svh] bg-wall">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
-        <div className="sticky top-0 h-svh overflow-hidden bg-[#003b75]">
-          <video
-            src="/backgroundhzo.mp4"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-            tabIndex={-1}
-            className="size-full object-cover"
-          />
-        </div>
-      </div>
-
       {/* palco transparente ACIMA do Sobre (z-20): a palavra nunca é coberta pela folha — desliza
           da Hero até o lugar dela no Sobre. Cliques passam para o que está embaixo. */}
       <div ref={stageRef} className="pointer-events-none sticky top-0 z-20 h-svh">
@@ -256,7 +241,7 @@ export function HeroSobre() {
           }}
         >
           <motion.p
-            className="max-w-[760px] text-left text-base font-semibold leading-snug text-slate-300 sm:text-lg lg:text-xl"
+            className="max-w-[760px] text-left text-base font-semibold leading-snug text-ink sm:text-lg lg:text-xl"
             style={{ opacity: descricaoOpacity }}
           >
             Criação e gestão de ecossistemas digitais para empresas e prestadores de serviços. Sites, Gerenciadores e estruturas de Marketing.

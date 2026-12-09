@@ -4,7 +4,7 @@ import { Funil } from '../ui/Funil'
 import { Reveal } from '../ui/Reveal'
 import { FundoRepertorio } from '../ui/FundoRepertorio'
 
-/** Repertório — fundo preto com vídeo de película colorida (fixo na tela enquanto os 3 blocos rolam por cima). */
+/** Repertório — fundo fixo enquanto os blocos rolam por cima. */
 export function Repertorio() {
   return (
     <section
