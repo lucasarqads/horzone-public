@@ -22,6 +22,12 @@ html.lenis,
 html.lenis body {
   height: auto;
 }
+
+html {
+  overflow-x: clip;
+  overscroll-behavior-x: none;
+}
+
 .lenis.lenis-smooth {
   scroll-behavior: auto !important;
 }
