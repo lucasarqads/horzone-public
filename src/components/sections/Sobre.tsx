@@ -39,9 +39,9 @@ export function Sobre() {
     <section
       id="sobre"
       aria-labelledby="sobre-titulo"
-      className="relative z-10 -mt-[100svh] flex min-h-svh flex-col justify-center rounded-t-[28px] bg-wall px-6 py-10 baixa:py-6 shadow-[0_-30px_70px_-20px_rgba(11,13,18,0.35)] sm:rounded-t-[44px] sm:px-8 lg:px-12"
+      className="relative z-10 flex min-h-svh flex-col justify-center rounded-t-[28px] bg-transparent px-6 py-10 text-[#f3f0ea] baixa:py-6 sm:rounded-t-[44px] sm:px-8 lg:px-12"
     >
-      <div ref={textoRef} className="mx-auto grid w-full max-w-[1280px] grid-cols-1 gap-5 lg:grid-cols-[1.25fr_1fr] lg:gap-20">
+      <div ref={textoRef} className="relative z-10 mx-auto grid w-full max-w-[1280px] grid-cols-1 gap-5 lg:grid-cols-[1.25fr_1fr] lg:gap-20">
         <Reveal>
           <h2
             id="sobre-titulo"
@@ -49,14 +49,14 @@ export function Sobre() {
           >
             Tecnologia, estratégia e mídia digital <br />
             <br />
-            <span className="text-brand">quem é o Lucas na horzone ?</span>
+            <span className="text-[#a9c8ff]">quem é o Lucas na horzone ?</span>
           </h2>
         </Reveal>
 
         <div className="flex flex-col justify-end">
           <Reveal delay={0.09}>
-            <p className="max-w-[46ch] text-[17px] leading-relaxed text-ink/80">
-              Sou o Lucas, fundador da Horzone e Analista de Sistemas. Minha missão é criar estruturas digitais que posicionam sua empresa na internet e sistemas que gerenciam seu negócio.
+            <p className="max-w-[46ch] text-[17px] leading-relaxed text-white/80">
+              Fundador da Horzone e Analista de Sistemas. Minha missão é criar estruturas digitais que posicionam sua empresa na internet e sistemas que gerenciam seu negócio.
             </p>
           </Reveal>
         </div>
@@ -67,7 +67,7 @@ export function Sobre() {
         ref={janelaRef}
         id="sobre-janela"
         aria-hidden
-        className="mx-auto w-full max-w-[1280px]"
+        className="relative z-10 mx-auto w-full max-w-[1280px]"
         style={{ height: alturaJanela, marginTop: ESPACO }}
       />
     </section>

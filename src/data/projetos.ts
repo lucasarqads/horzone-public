@@ -37,7 +37,7 @@ export type Bloco = {
 export const BLOCOS: Bloco[] = [
   {
     id: 'tecnologia',
-    titulo: 'Tecnologia',
+    titulo: 'Sites e-commerce',
     descricao: 'Sites personalizados e automações que vendem e gerencia seu negócio.',
     exibicao: 'carrossel',
     // carrossel com parallax (o 1º começa no centro). Capas em assets/projetos.

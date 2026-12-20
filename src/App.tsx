@@ -5,6 +5,7 @@ import { Repertorio } from './components/sections/Repertorio'
 import { Plano } from './components/sections/Plano'
 import { Adicionais } from './components/sections/Adicionais'
 import { Footer } from './components/sections/Footer'
+import { FundoRepertorio } from './components/ui/FundoRepertorio'
 import { WhatsappFlutuante } from './components/ui/WhatsappFlutuante'
 import { useLenis } from './lib/useLenis'
 
@@ -16,8 +17,16 @@ export default function App() {
       <Navbar />
       <main>
         <HeroSobre />
-        <Sobre />
-        <Repertorio />
+        <div className="relative isolate -mt-[100svh]">
+          <div aria-hidden className="pointer-events-none absolute inset-0 z-0">
+            <div className="sticky top-0 h-svh w-full overflow-hidden">
+              <FundoRepertorio />
+              <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/15 to-black/30" />
+            </div>
+          </div>
+          <Sobre />
+          <Repertorio />
+        </div>
         <Plano />
         <Adicionais />
       </main>
