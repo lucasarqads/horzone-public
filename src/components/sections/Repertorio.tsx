@@ -28,7 +28,7 @@ export function Repertorio() {
         <Reveal className="mt-4 w-full sm:mt-8 baixa:mt-4">
           <video
             className="pointer-events-none mx-auto block aspect-video h-auto w-full max-w-[calc(70svh*16/9)] rounded-xl select-none shadow-[0_24px_32px_rgba(0,0,0,0.4)]"
-            src="/repertorio.mp4"
+            src="/repertorio-v2.mp4"
             autoPlay
             loop
             muted
