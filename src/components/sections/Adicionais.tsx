@@ -27,7 +27,7 @@ export function Adicionais() {
     <section
       id="adicionais"
       aria-labelledby="adicionais-titulo"
-      className="relative bg-wall px-6 pt-24 pb-28 sm:px-8 sm:pt-32 sm:pb-36 lg:px-12 baixa:py-10"
+      className="relative z-10 overflow-x-clip bg-[#010c24] bg-[radial-gradient(ellipse_75%_65%_at_50%_40%,#0048be_0%,#022a78_40%,#021847_72%,#010c24_100%)] lg:bg-fixed px-6 pt-24 pb-28 text-[#f3f0ea] sm:px-8 sm:pt-32 sm:pb-36 lg:px-12 baixa:py-10"
     >
       <div className="mx-auto max-w-[1280px]">
         <header className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
@@ -36,9 +36,9 @@ export function Adicionais() {
               id="adicionais-titulo"
               className="font-display text-[clamp(3rem,10vw,8.5rem)] baixa:text-[4rem] leading-[0.88] uppercase"
             >
-              Adicionais<span className="text-brand">.</span>
+              Adicionais<span className="text-[#a9c8ff]">.</span>
             </h2>
-            <p className="mt-5 baixa:mt-3 max-w-[48ch] text-[17px] baixa:text-[15px] leading-relaxed text-ink/75">
+            <p className="mt-5 baixa:mt-3 max-w-[48ch] text-[17px] baixa:text-[15px] leading-relaxed text-white/75">
               Cursos e e-books para aplicar marketing, tráfego e vídeo no seu próprio ritmo.
             </p>
           </Reveal>
@@ -56,18 +56,20 @@ export function Adicionais() {
                     aria-selected={ativo}
                     onClick={() => setFiltro(f.id)}
                     className={`relative inline-flex min-h-11 items-center gap-2 rounded-full border px-4 font-mono text-[11px] tracking-[0.16em] uppercase transition-colors duration-300 ${
-                      ativo ? 'border-ink text-paper' : 'border-ink/15 text-ink hover:border-ink/40'
+                      ativo
+                        ? 'border-[#f3f0ea] text-[#08152e]'
+                        : 'border-white/20 text-[#f3f0ea]/85 hover:border-white/50 hover:text-white'
                     }`}
                   >
                     {ativo && (
                       <motion.span
                         layoutId="filtro-adicionais"
-                        className="absolute inset-0 -z-0 rounded-full bg-ink"
+                        className="absolute inset-0 -z-0 rounded-full bg-[#f3f0ea]"
                         transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                       />
                     )}
                     <span className="relative">{f.rotulo}</span>
-                    <span className={`relative ${ativo ? 'text-paper/60' : 'text-muted'}`}>{conta(f.id)}</span>
+                    <span className={`relative ${ativo ? 'text-[#08152e]/60' : 'text-white/55'}`}>{conta(f.id)}</span>
                   </button>
                 )
               })}
@@ -104,8 +106,8 @@ export function Adicionais() {
 }
 
 /**
- * Baralho (celular): cartas empilhadas, com as de trás aparecendo embaixo. Deslizar a carta de cima para
- * qualquer lado manda ela para o fundo da pilha; os pontos levam direto a uma carta.
+- Baralho (celular): cartas empilhadas, com as de trás aparecendo embaixo. Deslizar a carta de cima para
+- qualquer lado manda ela para o fundo da pilha; os pontos levam direto a uma carta.
  */
 function Baralho({ itens }: { itens: (Adicional & { id: number })[] }) {
   const [topo, setTopo] = useState(0)
@@ -131,7 +133,7 @@ function Baralho({ itens }: { itens: (Adicional & { id: number })[] }) {
               className="grid size-8 place-items-center"
             >
               <span
-                className={`h-1.5 rounded-full transition-all duration-300 ${i === topo ? 'w-6 bg-ink' : 'w-1.5 bg-ink/25'}`}
+                className={`h-1.5 rounded-full transition-all duration-300 ${i === topo ? 'w-6 bg-[#f3f0ea]' : 'w-1.5 bg-white/30'}`}
               />
             </button>
           ))}
@@ -216,7 +218,7 @@ function Carta({
 function Cartao({ item }: { item: Adicional }) {
   const ebook = item.tipo === 'ebook'
   return (
-    <article className="group flex h-full flex-col baixa:xl:flex-row rounded-[22px] border border-white/10 bg-[#264b76] p-3 text-[#f3f0ea] transition-[transform,box-shadow] duration-500 ease-out-soft hover:-translate-y-1 hover:shadow-[0_24px_50px_-24px_rgba(11,13,18,0.5)]">
+    <article className="group flex h-full flex-col baixa:xl:flex-row rounded-[22px] border border-white/15 bg-[#264b76] p-3 text-[#f3f0ea] transition-[transform,box-shadow] duration-500 ease-out-soft hover:-translate-y-1 hover:shadow-[0_24px_50px_-24px_rgba(11,13,18,0.5)]">
       {/* notebook: capa ao lado do texto, para a seção caber na tela */}
       <div className="relative aspect-[4/3] overflow-hidden rounded-[14px] sm:aspect-[4/5] baixa:xl:aspect-auto baixa:xl:w-[42%] baixa:xl:shrink-0">
         {item.capa ? (
@@ -278,7 +280,6 @@ function CapaEbook({ titulo }: { titulo: string }) {
   )
 }
 
-/** Capa de curso desenhada: miniatura de vídeo escura com botão de play. */
 /** Capa "Disponível em breve": visor escuro com REC piscando, selo de lançamento e o nome do curso. */
 function CapaEmBreve({ titulo }: { titulo: string }) {
   const reduce = useReducedMotion()

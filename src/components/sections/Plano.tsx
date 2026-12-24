@@ -5,8 +5,8 @@ import { Reveal } from '../ui/Reveal'
 import cubo from '../../assets/cubo-passo.webp'
 
 /**
- * Plano — antes de Adicionais. Um card (o "Ecossistema Horzone" da referência):
- * selo "Recomendado", lista de benefícios com check e a área de valores + chamada.
+- Plano — antes de Adicionais. Um card (o "Ecossistema Horzone" da referência):
+- selo "Recomendado", lista de benefícios com check e a área de valores + chamada.
  */
 export function Plano() {
   const reduce = useReducedMotion()
@@ -25,7 +25,7 @@ export function Plano() {
     <section
       id="plano"
       aria-labelledby="plano-titulo"
-      className="relative overflow-hidden px-6 py-24 text-ink sm:px-8 sm:py-32 lg:px-12 baixa:py-9"
+      className="relative z-10 overflow-hidden bg-[#010c24] bg-[radial-gradient(ellipse_75%_65%_at_50%_40%,#0048be_0%,#022a78_40%,#021847_72%,#010c24_100%)] lg:bg-fixed px-6 py-24 text-[#f3f0ea] sm:px-8 sm:py-32 lg:px-12 baixa:py-9"
     >
       {/* celular/tablet: coluna centralizada · desktop: título à esquerda, card à direita */}
       <div className="relative mx-auto flex max-w-[1280px] flex-col items-center lg:grid lg:grid-cols-[1fr_minmax(0,560px)] lg:items-stretch lg:gap-16 xl:gap-24">
@@ -39,7 +39,7 @@ export function Plano() {
           >
             Crie sua estrutura digital com a Horzone<span className="text-[#a9a4ff]">.</span>
           </h2>
-          <p className="mt-5 baixa:mt-3 max-w-[52ch] text-[16px] leading-relaxed text-ink/70 baixa:text-[15px]">
+          <p className="mt-5 baixa:mt-3 max-w-[52ch] text-[16px] leading-relaxed text-white/70 baixa:text-[15px]">
             Veja o que muda no dia a dia de quem tem um ecossistema digital com a Horzone.
           </p>
 

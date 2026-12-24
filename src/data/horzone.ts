@@ -5,8 +5,6 @@ import l3 from '../assets/horzone/l3.webp'
 import l4 from '../assets/horzone/l4.webp'
 import l5 from '../assets/horzone/l5.webp'
 import l6 from '../assets/horzone/l6.webp'
-import persona from '../assets/persona.webp'
-
 /**
  * Logo e persona foram exportados no MESMO enquadramento (5504×3072).
  * Todas as medidas abaixo estão em px desse quadro — sobrepor = foto final (referencias/zone.jpg).
@@ -27,7 +25,5 @@ export const LETTERS = [
   { src: l6, x: 4288, w: 520, rot: -13 },
 ]
 
-export const PERSONA = { src: persona, x: 1704, y: 175, w: 1995, h: 2897 }
-
 /** parte visível da foto: da letra H à letra E (x) e do topo da cabeça à base (y) */
-export const CONTEUDO = { x: LOGO.x, y: PERSONA.y, w: LOGO.w, h: FRAME.h - PERSONA.y }
+export const CONTEUDO = { x: LOGO.x, y: 175, w: LOGO.w, h: FRAME.h - 175 }

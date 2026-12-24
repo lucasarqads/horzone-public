@@ -7,7 +7,7 @@ import {
   useScroll,
   useTransform,
 } from 'framer-motion'
-import { CONTEUDO, FRAME, LETTERS, LOGO, PERSONA } from '../../data/horzone'
+import { CONTEUDO, FRAME, LETTERS, LOGO } from '../../data/horzone'
 
 /**
  * Hero + encaixe no Sobre:
@@ -133,8 +133,6 @@ export function HeroSobre() {
   const persX = useMotionValue(0)
   const persY = useMotionValue(0)
   const persScale = useMotionValue(1)
-  const personaOpacity = useTransform(montagem, [0.3, 0.7], reduce ? [1, 1] : [0, 1])
-  const personaY = useTransform(montagem, [0.3, 0.9], reduce ? ['0%', '0%'] : ['14%', '0%'])
   const descricaoOpacity = useTransform(montagem, [0, 0.18], [1, 0])
   const encaixar = useCallback(() => {
     const janela = document.getElementById('sobre-janela')
@@ -248,36 +246,6 @@ export function HeroSobre() {
           </motion.p>
         </motion.div>
 
-        {/* Persona — mesmo quadro, por cima da palavra; presa à janela do Sobre, só aparece nessa seção */}
-        <motion.div
-          className="absolute origin-top-left will-change-transform"
-          style={{
-            left: frameLeft,
-            top: frameTop,
-            width: FRAME.w * k,
-            height: FRAME.h * k,
-            x: persX,
-            y: persY,
-            scale: persScale,
-            opacity: personaOpacity,
-          }}
-        >
-        <motion.img
-          src={PERSONA.src}
-          alt="Retrato do fundador da Horzone sentado em uma cadeira de diretor, segurando uma caneca azul"
-          draggable={false}
-          className="absolute origin-bottom select-none will-change-transform"
-          style={{
-            left: PERSONA.x * k,
-            top: PERSONA.y * k,
-            width: PERSONA.w * k,
-            height: PERSONA.h * k,
-            y: personaY,
-            maskImage: 'linear-gradient(to bottom, #000 88%, transparent)',
-            WebkitMaskImage: 'linear-gradient(to bottom, #000 88%, transparent)',
-          }}
-        />
-        </motion.div>
 
       </div>
     </div>

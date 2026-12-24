@@ -13,11 +13,11 @@ export function Repertorio() {
       aria-labelledby="sistemas-titulo"
       className="relative z-10 overflow-x-clip bg-transparent px-6 pt-16 pb-32 text-[#f3f0ea] sm:px-8 sm:pt-24 sm:pb-40 lg:px-12 baixa:pt-10 baixa:pb-20"
     >
-      <div className="relative mx-auto max-w-[1280px]">
+      <div className="relative mx-auto max-w-[1320px] margin-auto flex w-full flex-col gap-12 sm:gap-16 baixa:gap-30">
         <Reveal>
           <h2
             id="sistemas-titulo"
-            className="text-left font-display text-[clamp(2.25rem,7.5vw,4.5rem)] leading-[0.92] uppercase"
+            className="text-left font-display text-[clamp(2.25rem,7.5vw,4.5rem)] leading-[0.92] uppercase baixa:text-[clamp(2rem,5vw,3.25rem)]"
           >
             Sistemas que
             <br />
@@ -25,62 +25,52 @@ export function Repertorio() {
           </h2>
         </Reveal>
 
-        <Reveal className="mt-4 sm:mt-8">
-          <div className="relative mx-auto max-w-6xl">
-            <div className="relative mx-auto aspect-[650/606] w-full max-w-4xl drop-shadow-[0_24px_32px_rgba(0,0,0,0.4)] xl:aspect-[1365/768]">
-              <img
-                className="absolute inset-0 h-full w-full object-cover object-center xl:object-fill"
-                src="/monitor.png"
-                alt=""
-                aria-hidden="true"
-              />
-              <video
-                className="absolute left-[5.5%] top-[13%] z-10 h-[53.9%] w-[89.1%] object-cover xl:left-[23.3%] xl:top-[13.3%] xl:h-[53.5%] xl:w-[53.4%]"
-                src="/repertorio.mp4"
-                autoPlay
-                controls
-                loop
-                muted
-                playsInline
-                preload="auto"
-                aria-label="Vídeo de apresentação do repertório"
-              />
-            </div>
-            <div
-              role="group"
-              aria-label="Indicadores de uso do sistema"
-              className="mx-auto mt-8 grid max-w-5xl grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-4 sm:divide-x sm:divide-white/20"
-            >
-              {METRICAS.map((metrica, index) => (
-                <article key={metrica.rotulo} className="px-2 text-center">
-                  <p
-                    className="font-display text-[clamp(2rem,6vw,3.5rem)] leading-none text-blue-300"
-                    role="img"
-                    aria-label={`${metrica.sinal}${metrica.valor}%`}
-                  >
-                    <span className="sr-only">{metrica.sinal}{metrica.valor}%</span>
-                    <span aria-hidden="true" className="inline-flex">
-                      {metrica.sinal && <span>{metrica.sinal}</span>}
-                      {String(metrica.valor)
-                        .split('')
-                        .map((digito, digitoIndex) => (
-                          <DigitoRolante
-                            key={`${metrica.rotulo}-${digitoIndex}`}
-                            valor={Number(digito)}
-                            delay={index * 0.12 + digitoIndex * 0.08}
-                          />
-                        ))}
-                    </span>
-                    <span aria-hidden="true">%</span>
-                  </p>
-                  <p className="mx-auto mt-2 max-w-[18ch] text-[10px] uppercase leading-tight tracking-wide text-white/75 sm:text-xs">
-                    {metrica.rotulo}
-                  </p>
-                </article>
-              ))}
-            </div>
-          </div>
+        <Reveal className="mt-4 w-full sm:mt-8 baixa:mt-4">
+          <video
+            className="pointer-events-none mx-auto block aspect-video h-auto w-full max-w-[calc(70svh*16/9)] rounded-xl select-none shadow-[0_24px_32px_rgba(0,0,0,0.4)]"
+            src="/repertorio.mp4"
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="auto"
+            aria-label="Vídeo de apresentação do repertório"
+          />
         </Reveal>
+
+        <div
+          role="group"
+          aria-label="Indicadores de uso do sistema"
+          className="mx-auto mt-8 grid max-w-5xl grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-4 sm:divide-x sm:divide-white/20 baixa:mt-6"
+        >
+          {METRICAS.map((metrica, index) => (
+            <article key={metrica.rotulo} className="px-2 text-center pt-2 baixa:pt-1">
+              <p
+                className="font-display text-[clamp(2rem,6vw,3.5rem)] leading-none text-blue-300"
+                role="img"
+                aria-label={`${metrica.sinal}${metrica.valor}%`}
+              >
+                <span className="sr-only">{metrica.sinal}{metrica.valor}%</span>
+                <span aria-hidden="true" className="inline-flex">
+                  {metrica.sinal && <span>{metrica.sinal}</span>}
+                  {String(metrica.valor)
+                    .split('')
+                    .map((digito, digitoIndex) => (
+                      <DigitoRolante
+                        key={`${metrica.rotulo}-${digitoIndex}`}
+                        valor={Number(digito)}
+                        delay={index * 0.12 + digitoIndex * 0.08}
+                      />
+                    ))}
+                </span>
+                <span aria-hidden="true">%</span>
+              </p>
+              <p className="mx-auto mt-2 max-w-[18ch] text-[10px] uppercase leading-tight tracking-wide text-white/75 sm:text-xs">
+                {metrica.rotulo}
+              </p>
+            </article>
+          ))}
+        </div>
 
         <div className="mt-20 flex flex-col gap-28 sm:mt-28 sm:gap-36 baixa:mt-8 baixa:gap-20">
           {BLOCOS.map((b) => (
@@ -151,4 +141,3 @@ function BlocoRepertorio({ bloco }: { bloco: Bloco }) {
     </article>
   )
 }
-
