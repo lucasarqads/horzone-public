@@ -56,7 +56,7 @@ export function Sobre() {
         <div className="flex flex-col justify-end">
           <Reveal delay={0.09}>
             <p className="max-w-[46ch] text-[17px] leading-relaxed text-white/80">
-              Fundador da Horzone e Analista de Sistemas. Minha missão é criar estruturas digitais que posicionam sua empresa na internet e sistemas que gerenciam seu negócio.
+              Fundador da Horzone e Analista de Sistemas. Minha missão é criar estruturas digitais e sistemas de gestão para empresas locais, com eficiencia e transparência. Atuamos somente com empresas que possuem ética e responsabilidade social, não compactuamos com qualquer projeto que envolva práticas desonestas.
             </p>
           </Reveal>
         </div>

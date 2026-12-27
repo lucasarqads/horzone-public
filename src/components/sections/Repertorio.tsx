@@ -14,30 +14,7 @@ export function Repertorio() {
       className="relative z-10 overflow-x-clip bg-transparent px-6 pt-16 pb-32 text-[#f3f0ea] sm:px-8 sm:pt-24 sm:pb-40 lg:px-12 baixa:pt-10 baixa:pb-20"
     >
       <div className="relative mx-auto max-w-[1320px] margin-auto flex w-full flex-col gap-12 sm:gap-16 baixa:gap-30">
-        <Reveal>
-          <h2
-            id="sistemas-titulo"
-            className="text-left font-display text-[clamp(2.25rem,7.5vw,4.5rem)] leading-[0.92] uppercase baixa:text-[clamp(2rem,5vw,3.25rem)]"
-          >
-            Sistemas que
-            <br />
-            <span className="text-[#a9c8ff]">gerenciam</span>
-          </h2>
-        </Reveal>
-
-        <div className="mt-4 w-full sm:mt-8 baixa:mt-4">
-          <video
-            className="pointer-events-none mx-auto block aspect-video h-auto w-full max-w-[calc(70svh*16/9)] rounded-xl select-none shadow-[0_24px_32px_rgba(0,0,0,0.4)]"
-            src="/repertorio-v2.mp4"
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="auto"
-            aria-label="Vídeo de apresentação do repertório"
-          />
-        </div>
-
+        
         <div
           role="group"
           aria-label="Indicadores de uso do sistema"
@@ -86,7 +63,7 @@ const METRICAS = [
   { sinal: '+', valor: 25, rotulo: 'Crescimento no faturamento' },
   { sinal: '−', valor: 40, rotulo: 'Tempo em rotinas manuais' },
   { sinal: '', valor: 92, rotulo: 'Precisão no estoque' },
-  { sinal: '+', valor: 35, rotulo: 'Retenção de clientes' },
+  { sinal: '+', valor: 35, rotulo: 'Interesse dos clientes' },
 ]
 
 function DigitoRolante({ valor, delay }: { valor: number; delay: number }) {
