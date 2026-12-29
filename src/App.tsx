@@ -19,7 +19,7 @@ export default function App() {
         <HeroSobre />
         <div className="relative isolate -mt-[100svh]">
           <div aria-hidden className="pointer-events-none absolute inset-0 z-0">
-            <div className="sticky top-0 h-svh w-full overflow-hidden">
+            <div className="sticky top-0 h-lvh w-full overflow-hidden">
               <FundoRepertorio />
               <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/15 to-black/30" />
             </div>

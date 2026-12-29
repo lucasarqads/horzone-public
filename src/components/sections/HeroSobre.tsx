@@ -242,7 +242,7 @@ export function HeroSobre() {
             className="max-w-[760px] text-left text-base font-semibold leading-snug text-ink sm:text-lg lg:text-xl"
             style={{ opacity: descricaoOpacity }}
           >
-            Criação e gestão de ecossistemas digitais para empresas e prestadores de serviços. Sites, Gerenciadores e estruturas de Marketing.
+            Criação e gestão de ecossistemas digitais para empresas e prestadores de serviços. Sites, landing pages, gerenciadores, tráfego pago, vídeos e conteúdos para redes sociais.
           </motion.p>
         </motion.div>
 

@@ -1,5 +1,3 @@
-import { useRef } from 'react'
-import { motion, useInView, useReducedMotion } from 'framer-motion'
 import { BLOCOS, type Bloco } from '../../data/projetos'
 import { CarrosselParallax } from '../ui/CarrosselParallax'
 import { Funil } from '../ui/Funil'
@@ -10,82 +8,17 @@ export function Repertorio() {
   return (
     <section
       id="repertorio"
-      aria-labelledby="sistemas-titulo"
+      aria-label="Repertório"
       className="relative z-10 overflow-x-clip bg-transparent px-6 pt-16 pb-32 text-[#f3f0ea] sm:px-8 sm:pt-24 sm:pb-40 lg:px-12 baixa:pt-10 baixa:pb-20"
     >
-      <div className="relative mx-auto max-w-[1320px] margin-auto flex w-full flex-col gap-12 sm:gap-16 baixa:gap-30">
-        
-        <div
-          role="group"
-          aria-label="Indicadores de uso do sistema"
-          className="mx-auto mt-8 grid max-w-5xl grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-4 sm:divide-x sm:divide-white/20 baixa:mt-6"
-        >
-          {METRICAS.map((metrica, index) => (
-            <article key={metrica.rotulo} className="px-2 text-center pt-2 baixa:pt-1">
-              <p
-                className="font-display text-[clamp(2rem,6vw,3.5rem)] leading-none text-blue-300"
-                role="img"
-                aria-label={`${metrica.sinal}${metrica.valor}%`}
-              >
-                <span className="sr-only">{metrica.sinal}{metrica.valor}%</span>
-                <span aria-hidden="true" className="inline-flex">
-                  {metrica.sinal && <span>{metrica.sinal}</span>}
-                  {String(metrica.valor)
-                    .split('')
-                    .map((digito, digitoIndex) => (
-                      <DigitoRolante
-                        key={`${metrica.rotulo}-${digitoIndex}`}
-                        valor={Number(digito)}
-                        delay={index * 0.12 + digitoIndex * 0.08}
-                      />
-                    ))}
-                </span>
-                <span aria-hidden="true">%</span>
-              </p>
-              <p className="mx-auto mt-2 max-w-[18ch] text-[10px] uppercase leading-tight tracking-wide text-white/75 sm:text-xs">
-                {metrica.rotulo}
-              </p>
-            </article>
-          ))}
-        </div>
-
-        <div className="mt-20 flex flex-col gap-28 sm:mt-28 sm:gap-36 baixa:mt-8 baixa:gap-20">
+      <div className="relative mx-auto flex w-full max-w-[1320px] flex-col">
+        <div className="flex flex-col gap-28 sm:gap-36 baixa:gap-20">
           {BLOCOS.map((b) => (
             <BlocoRepertorio key={b.id} bloco={b} />
           ))}
         </div>
       </div>
     </section>
-  )
-}
-
-const METRICAS = [
-  { sinal: '+', valor: 25, rotulo: 'Crescimento no faturamento' },
-  { sinal: '−', valor: 40, rotulo: 'Tempo em rotinas manuais' },
-  { sinal: '', valor: 92, rotulo: 'Precisão no estoque' },
-  { sinal: '+', valor: 35, rotulo: 'Interesse dos clientes' },
-]
-
-function DigitoRolante({ valor, delay }: { valor: number; delay: number }) {
-  const reduceMotion = useReducedMotion()
-  const ref = useRef<HTMLSpanElement>(null)
-  const isInView = useInView(ref, { once: true, amount: 0.8 })
-
-  return (
-    <span ref={ref} className="inline-block h-[1em] w-[0.65em] overflow-hidden align-top">
-      <motion.span
-        className="flex flex-col"
-        initial={false}
-        animate={{ y: isInView ? `-${valor * 10}%` : '0%' }}
-        transition={{ duration: reduceMotion ? 0 : 1.5, delay: reduceMotion ? 0 : delay, ease: [0.16, 1, 0.3, 1] }}
-      >
-        {Array.from({ length: 10 }, (_, numero) => (
-          <span key={numero} className="h-[1em] w-full shrink-0 text-center leading-none">
-            {numero}
-          </span>
-        ))}
-      </motion.span>
-    </span>
   )
 }
 
