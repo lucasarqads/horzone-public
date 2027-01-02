@@ -1,26 +1,26 @@
 {
   "compilerOptions": {
-    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo", # Arquivo de build info
-    "target": "es2023", # Define a versão do ECMAScript para a qual o TypeScript deve compilar o código. Neste caso, está definido como ES2023, que é uma versão moderna do JavaScript.
-    "lib": ["ES2023", "DOM"], # Define as bibliotecas padrão que o TypeScript deve incluir durante a compilação. Aqui, está incluindo a biblioteca ES2023 e a biblioteca DOM, que fornece tipos para manipulação de elementos HTML e APIs do navegador.
-    "module": "esnext", # Define o sistema de módulos que o TypeScript deve usar durante a compilação. Neste caso, está definido como "esnext", que indica que o código será compilado para o formato de módulos ECMAScript mais recente.
-    "types": ["vite/client"], # Inclui os tipos do Vite para fornecer suporte a recursos específicos do Vite durante o desenvolvimento.
-    "allowArbitraryExtensions": true, # Permite a importação de arquivos com extensões arbitrarias.
-    "skipLibCheck": true, # Ignora verificações de tipo nas bibliotecas.
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+    "target": "es2023",
+    "lib": ["ES2023", "DOM"],
+    "module": "esnext",
+    "types": ["vite/client"],
+    "allowArbitraryExtensions": true,
+    "skipLibCheck": true,
 
     /* Bundler mode */
-    "moduleResolution": "bundler", # Define a estratégia de resolução de módulos que o TypeScript deve usar. Neste caso, está definido como "bundler", que é adequado para projetos que usam bundlers como Webpack ou Rollup.
-    "allowImportingTsExtensions": true, # Permite a importação de arquivos TypeScript com extensões explícitas, como .ts ou .tsx.
-    "verbatimModuleSyntax": true, # Permite que o TypeScript preserve a sintaxe de importação e exportação do módulo, sem transformá-la em outra forma.
-    "moduleDetection": "force", # Força o TypeScript a detectar módulos mesmo que não haja uma declaração explícita de módulo no arquivo.
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
     "noEmit": true,
     "jsx": "react-jsx",
 
     /* Linting */
-    "noUnusedLocals": true, # Reporta erros para variáveis locais que não são usadas.
-    "noUnusedParameters": true, # Reporta erros para parâmetros que não são usados.
-    "erasableSyntaxOnly": true, # Permite apenas a sintaxe de erasable (que pode ser removida sem impacto no código).
-    "noFallthroughCasesInSwitch": true, # Reporta erros para casos de switch que não possuem uma instrução break ou return, evitando que o fluxo de execução "caia" para o próximo caso.
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "erasableSyntaxOnly": true,
+    "noFallthroughCasesInSwitch": true
   },
   "include": ["src"]
 }
