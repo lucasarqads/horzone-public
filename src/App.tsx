@@ -26,11 +26,11 @@ export default function App() {
           </div>
           <Sobre />
           <Repertorio />
+          <Plano />
+          <Adicionais />
+          <Footer />
         </div>
-        <Plano />
-        <Adicionais />
       </main>
-      <Footer />
       <WhatsappFlutuante />
     </>
   )

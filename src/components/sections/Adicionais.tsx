@@ -27,7 +27,7 @@ export function Adicionais() {
     <section
       id="adicionais"
       aria-labelledby="adicionais-titulo"
-      className="relative z-10 overflow-x-clip bg-[#010c24] bg-[radial-gradient(ellipse_75%_65%_at_50%_40%,#0048be_0%,#022a78_40%,#021847_72%,#010c24_100%)] lg:bg-fixed px-6 pt-24 pb-28 text-[#f3f0ea] sm:px-8 sm:pt-32 sm:pb-36 lg:px-12 baixa:py-10"
+      className="relative z-10 overflow-x-clip bg-transparent px-6 pt-24 pb-28 text-[#f3f0ea] sm:px-8 sm:pt-32 sm:pb-36 lg:px-12 baixa:py-10"
     >
       <div className="mx-auto max-w-[1280px]">
         <header className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_auto] lg:items-end">

@@ -25,7 +25,7 @@ export function Plano() {
     <section
       id="plano"
       aria-labelledby="plano-titulo"
-      className="relative z-10 overflow-hidden bg-[#010c24] bg-[radial-gradient(ellipse_75%_65%_at_50%_40%,#0048be_0%,#022a78_40%,#021847_72%,#010c24_100%)] lg:bg-fixed px-6 py-24 text-[#f3f0ea] sm:px-8 sm:py-32 lg:px-12 baixa:py-9"
+      className="relative z-10 overflow-hidden bg-transparent px-6 py-24 text-[#f3f0ea] sm:px-8 sm:py-32 lg:px-12 baixa:py-9"
     >
       {/* celular/tablet: coluna centralizada · desktop: título à esquerda, card à direita */}
       <div className="relative mx-auto flex max-w-[1280px] flex-col items-center lg:grid lg:grid-cols-[1fr_minmax(0,560px)] lg:items-stretch lg:gap-16 xl:gap-24">

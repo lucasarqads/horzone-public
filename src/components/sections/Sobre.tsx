@@ -47,17 +47,14 @@ export function Sobre() {
             id="sobre-titulo"
             className="font-display text-[clamp(2.25rem,4.6vw,4.75rem)] baixa:text-[clamp(2.25rem,3.6vw,3.25rem)] leading-[0.92] tracking-[-0.01em] uppercase"
           >
-            Tecnologia, mídia digital e consultoria. <br/>
-            <br />
-            <span className="text-[#a9c8ff]">quem é o Lucas na horzone ?</span>
+            Tecnologia, mídia digital e consultoria.
           </h2>
         </Reveal>
 
         <div className="flex flex-col justify-end">
           <Reveal delay={0.09}>
             <p className="max-w-[46ch] text-[17px] leading-relaxed text-white/80">
-              Fundador da Horzone e Analista de Sistemas. Minha missão é criar estruturas digitais e sistemas de gestão para empresas locais, com eficiencia e transparência. <br />
-              Atuamos somente com empresas que possuem ética e responsabilidade social, não compactuamos com qualquer projeto que envolva práticas desonestas.
+              Empresa criada em 2026 com intuito de oferecer soluções completas para empresas locais. <br /> Liderado por Lucas Santos, Analista de Sistemas pela Universidade Cruzeiro do Sul. Atuamos somente com empresas que possuem ética e responsabilidade social, não compactuamos com qualquer projeto que envolva práticas desonestas.
             </p>
           </Reveal>
         </div>

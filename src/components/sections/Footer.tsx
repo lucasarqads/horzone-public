@@ -1,7 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { CHAMADA } from '../../data/chamada'
 import logo from '../../assets/logo-horzone.svg'
-import backgroundServicos from '../../assets/backgroundservicos.png'
 import { EMAIL, linkWhatsapp } from '../../data/contato'
 import { Reveal } from '../ui/Reveal'
 
@@ -39,10 +38,7 @@ export function Footer() {
 
   return (
     <footer
-      className="bg-[#03050f] bg-cover bg-center text-[#a3adc2]"
-      style={{
-        backgroundImage: `linear-gradient(to bottom, rgb(0 0 0 / 30%), rgb(0 0 0 / 15%), rgb(0 0 0 / 30%)), url(${backgroundServicos})`,
-      }}
+      className="relative z-10 bg-transparent text-[#a3adc2]"
     >
       <section
         id="chamada"
