@@ -5,7 +5,7 @@ import { linkWhatsapp } from '../../data/contato'
 
 const links = [
   { href: '#repertorio', label: 'Serviços' },
-  { href: '#sobre', label: 'Sobre mim' },
+  { href: '#sobre', label: 'Sobre a Horzone' },
 ]
 
 const ease = [0.2, 0.7, 0.2, 1] as const
